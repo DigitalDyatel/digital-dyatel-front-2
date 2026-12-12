@@ -1,7 +1,7 @@
 import type { CustomRuntimeConfigPublic } from '~/types'
 
 const config: CustomRuntimeConfigPublic = {
-  baseURL: "https://api.example.ru",
+  baseURL: "http://localhost:8000",
   casesMenuCount: 2,
   phones: [
     {

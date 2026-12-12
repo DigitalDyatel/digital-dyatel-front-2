@@ -19,7 +19,8 @@ const config: CustomRuntimeConfigPublic = {
     metro: ["Павелецкая", "Пролетарская"],
     openingHours: "будние дни 10:00–19:00"
   },
-  yandexMetrikaId: "0"
+  yandexMetrikaId: "0",
+  hideSharingExperience: 0
 }
 
 export default config

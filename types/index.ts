@@ -17,7 +17,8 @@ export interface CustomRuntimeConfigPublic {
         metro: string[],
         openingHours: string
     },
-    yandexMetrikaId: string
+    yandexMetrikaId: string,
+    hideSharingExperience: number
 }
 
 export interface CustomRuntimeConfig {

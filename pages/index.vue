@@ -27,6 +27,8 @@ import FreeAudit from "~/components/sections/FreeAudit.vue";
   <ContactForm />
   <Cases />
   <Reviews />
+<!--  <TalkAboutUs />-->
+  <SharingExperience v-if="!$config.public.hideSharingExperience" />
   <FAQ />
   <ContactFormAlt />
 </template>

@@ -28,7 +28,7 @@ import Reviews from '~/components/sections/Reviews.vue'
   <Cases />
   <Reviews />
 <!--  <TalkAboutUs />-->
-  <SharingExperience />
+  <SharingExperience v-if="!$config.public.hideSharingExperience" />
   <FAQ />
   <ContactFormAlt />
 </template>

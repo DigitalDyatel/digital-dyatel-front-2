@@ -1,7 +1,13 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import runtimeConfigPublic from './config'
 
-if (!runtimeConfigPublic.yandexMetrikaId) {
+const { isProduction, yandexMetrikaId } = runtimeConfigPublic
+
+if (isProduction !== 0 && isProduction !== 1) {
+  throw new Error('Set isProduction to 0 (dev) or 1 (production) in config.ts')
+}
+
+if (isProduction && !yandexMetrikaId) {
   throw new Error('Yandex Metrika ID is missing')
 }
 
@@ -13,9 +19,15 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: runtimeConfigPublic as unknown as any
   },
+  nitro: {
+    publicAssets: [{ dir: isProduction ? 'seo/prod' : 'seo/dev' }]
+  },
+  routeRules: isProduction ? {} : {
+    '/**': { headers: { 'X-Robots-Tag': 'noindex' } }
+  },
   app: {
     head: {
-      title: 'Агентство по управлению репутацией в интернете — заказать услуги',
+      title: 'Digital Dyatel — агентство управления репутацией | ORM и SERM',
       htmlAttrs: {
         lang: 'ru'
       },
@@ -44,10 +56,10 @@ export default defineNuxtConfig({
     'nuxt-toast',
     'v-gsap-nuxt',
     '@vue-final-modal/nuxt',
-    'nuxt-yandex-metrika'
+    isProduction ? ['nuxt-yandex-metrika', { id: yandexMetrikaId }] : false
   ],
-  yandexMetrika: {
-    id: runtimeConfigPublic.yandexMetrikaId
+  imports: {
+    dirs: isProduction ? [] : ['stubs']
   },
   svgo: {
     global: false,

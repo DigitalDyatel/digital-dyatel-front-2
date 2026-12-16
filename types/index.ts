@@ -5,6 +5,7 @@ export interface Phone {
 }
 
 export interface CustomRuntimeConfigPublic {
+    isProduction: 0 | 1,
     baseURL: string,
     casesMenuCount: number
     phones: Phone[],

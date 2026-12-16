@@ -13,6 +13,40 @@ import Cases from '~/components/sections/Cases/index.vue'
 import ContactFormAlt from '~/components/sections/ContactFormAlt.vue'
 import FAQ from '~/components/sections/FAQ.vue'
 import Reviews from '~/components/sections/Reviews.vue'
+import type { CustomRuntimeConfig } from '~/types'
+
+const config = useRuntimeConfig() as unknown as CustomRuntimeConfig
+
+if (config.public.isProduction) {
+  const siteUrl = 'https://digitaldyatel.ru/'
+  const organizationId = `${siteUrl}#organization`
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        name: 'Digital Dyatel',
+        url: siteUrl,
+        email: config.public.email,
+        telephone: config.public.phones.map(phone => phone.phoneRaw)
+      },
+      {
+        '@type': 'WebSite',
+        name: 'Digital Dyatel',
+        url: siteUrl,
+        publisher: { '@id': organizationId }
+      }
+    ]
+  }
+
+  useHead({
+    link: [{ rel: 'canonical', href: siteUrl }],
+    script: [{ type: 'application/ld+json', innerHTML: structuredData }]
+  })
+} else {
+  useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+}
 </script>
 
 <template>

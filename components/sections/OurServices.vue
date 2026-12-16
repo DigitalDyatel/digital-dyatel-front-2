@@ -45,7 +45,7 @@ const services = ref<Service[]>([
   {
     title: 'Управление репутацией в интернете',
     title_short: 'ORM',
-    subtitle: '(ORM или Object Relational Mapping)',
+    subtitle: '(ORM или Online Reputation Management)',
     description: 'ORM — это системный подход к управлению репутацией компании. Мы анализируем поисковую выдачу, мониторим упоминания и отзывы, чтобы быстро реагировать на негатив. Создаем стратегии для формирования позитивного корпоративного имиджа',
     price: 'от 120 000 ₽/мес'
   },

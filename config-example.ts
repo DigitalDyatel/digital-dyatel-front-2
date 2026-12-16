@@ -1,6 +1,7 @@
 import type { CustomRuntimeConfigPublic } from '~/types'
 
 const config: CustomRuntimeConfigPublic = {
+  isProduction: 0,
   baseURL: "http://localhost:8000",
   casesMenuCount: 2,
   phones: [

@@ -30,7 +30,7 @@ const onSubmit = async () => {
   errors.value = {} as FormDataCreateErrors
   formData.value = getDefaultFormDataCreate(FROM_TRIGGER.CONTACT_FORM_1)
 
-  await (useModal({component: ThankYouModal})).open()
+  useModal({ component: ThankYouModal }).open()
   reachGoal('lead')
 }
 </script>
